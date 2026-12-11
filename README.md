@@ -10,11 +10,10 @@ Use DifferentialGeometry as an upstream dependency and build on its geometric-an
 [[require]]
 name = "DifferentialGeometry"
 git = "https://github.com/qinz1yang/differential-geometry.git"
-rev = "v0.1.5"
+rev = "v1.0.0"
 ```
 
-Release `v0.1.5` is pinned to Lean and Mathlib `v4.35.0-rc3`.
-The current development branch uses official Lean 4.36.0 (`leanprover/lean4:v4.36.0`) and Mathlib `v4.36.0`.
+Release `v1.0.0` uses official Lean 4.36.0 (`leanprover/lean4:v4.36.0`) and Mathlib `v4.36.0`.
 
 Import the full library with
 
