@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.EndomorphismFields
-public import DifferentialGeometry.Geometry.Metric.Perturbation.ComparisonEndomorphismCovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Bounds.FiberNormJets
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
