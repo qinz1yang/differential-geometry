@@ -1,6 +1,5 @@
 module
 
-public import Batteries.Tactic.OpenPrivate
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.FDeriv.Const
@@ -10,7 +9,6 @@ public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
-import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.CorrectionContraction
 
 @[expose] public section
@@ -329,8 +327,6 @@ end DifferentialGeometry.Geometry.Submanifold
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
-
 section ModelCoordinateFormula
 
 variable {EN HN N E H M : Type*}
@@ -361,7 +357,7 @@ private theorem secondFundamentalFormAmbientAt_modelCoord
             (tangentSpaceModelContinuousLinearEquiv (I := IN) x v)
             (extChartAt IN x x)) := by
   rw [secondFundamentalFormAmbientAt_apply, ContinuousLinearEquiv.apply_symm_apply]
-  simp only [gaussDefectModelValue]
+  simp only [secondFundamentalFormModelValue]
 
 end ModelCoordinateFormula
 

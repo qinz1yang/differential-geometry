@@ -2199,6 +2199,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVari
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Metric
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.NormalizedVolume
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.ParametricContinuity
+public import DifferentialGeometry.Analysis.Integration.Measure.Family.Regularity
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.TimeDerivative
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.VolumeVariation
 public import DifferentialGeometry.Analysis.Integration.Measure.Fatou
@@ -18826,6 +18827,7 @@ public import DifferentialGeometry.Geometry.Submanifold.Gauss
 public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersion
 public import DifferentialGeometry.Geometry.Submanifold.IsometricImmersionGauss
 public import DifferentialGeometry.Geometry.Submanifold.MeanCurvature
+public import DifferentialGeometry.Geometry.Submanifold.MeanCurvatureVector
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.Defs
 public import DifferentialGeometry.Geometry.Submanifold.NormalBundle.DiskWeingartenNorm

@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTe
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 import all DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility
-import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 
 public section
 
@@ -186,7 +185,6 @@ open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Geodesic.Equation
 open DifferentialGeometry.Geometry.Coordinates.Frame
 
-open DifferentialGeometry.Geometry (gaussDefectModelValue secondFundamentalFormAmbientAt_apply)
 
 variable {EN HN N E H M : Type*}
   [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]
@@ -306,9 +304,9 @@ theorem gauss_equation_of_inner_map [T2Space N] [T2Space M]
   have hB (u v : TangentSpace IN a) :
       B (eN u) (eN v) = eM (secondFundamentalFormAmbientAt gN gM f a u v) := by
     rw [secondFundamentalFormAmbientAt_apply]
-    change B (eN u) (eN v) = gaussDefectModelValue gN gM f a (eN u) (eN v)
+    change B (eN u) (eN v) = secondFundamentalFormModelValue gN gM f a (eN u) (eN v)
     simp only [B, bundleMapCovDeriv, pullbackConnectionForm, ContinuousLinearMap.comp_apply,
-      gaussDefectModelValue, hdf, F, z, A, C, chartConnectionBilin_apply]
+      secondFundamentalFormModelValue, hdf, F, z, A, C, chartConnectionBilin_apply]
     rw [show writtenInExtChartAt IN I a f (extChartAt IN a a) =
       extChartAt I (f a) (f a) from hFz]
   have hgauss := chart_gauss_equation_of_inner_map hf hmetric a (eN X) (eN Y) (eN Z) (eN W)
