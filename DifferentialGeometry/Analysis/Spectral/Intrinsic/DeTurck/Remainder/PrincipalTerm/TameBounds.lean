@@ -2016,7 +2016,7 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
     intro k hk
     refine le_trans (hfT_mono hk) ?_
     have h2 : fT (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by rw [Nat.cast_add, Nat.cast_ofNat]) T₀
     rw [h2]
     exact hball
   set Φp : SmoothCcTensor g₀ 2 2 := oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p C₀
@@ -2029,19 +2029,6 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
     DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.covGrad_operatorFieldApply_eq (I := I) (M := M) g₀ 2 2 Φp T₀
   set f₂ : ℝ := fT (2 * p + 2) with hf₂_def
   have hf₂_nn : 0 ≤ f₂ := hfT_nn _
-  have hT0f : ‖T₀‖ ≤ CJ 0 * f₂ := by
-    have h := hCJ 0 T₀
-    rw [show iteratedCovGrad (I := I) g₀ 0 2 0 T₀ = T₀ from
-      iteratedCovGrad_zero _ _ _ _] at h
-    refine le_trans h ?_
-    exact mul_le_mul_of_nonneg_left (hfT_mono (by omega)) (hCJ_nn 0)
-  have hGT0f : ‖covGrad (I := I) (M := M) g₀ 0 2 T₀‖ ≤ CJ 1 * f₂ := by
-    have h := hCJ 1 T₀
-    rw [show iteratedCovGrad (I := I) g₀ 0 2 1 T₀ =
-      covGrad (I := I) (M := M) g₀ 0 2 T₀ from
-        (covGrad_eq_iteratedCovGrad_one (I := I) (M := M) g₀ 0 2 T₀).symm] at h
-    refine le_trans h ?_
-    exact mul_le_mul_of_nonneg_left (hfT_mono (by omega)) (hCJ_nn 1)
   set Bh : ℝ := CDS0 0 * fT (0 + (n / 2 + 1)) with hBh_def
   have hBh_nn : 0 ≤ Bh := mul_nonneg (hCDS0_nn 0) (hfT_nn _)
   set Bm : ℝ := min B Bh with hBm_def
@@ -2069,9 +2056,11 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
   set u₃ : ℝ := ‖iteratedCovGrad (I := I) g₀ 0 2 (2 * p + 3) T₀‖ with hu₃_def
   have hu₂_nn : 0 ≤ u₂ := norm_nonneg _
   have hu₃_nn : 0 ≤ u₃ := norm_nonneg _
-  have hone_aux : ∀ (X : ℝ), 0 ≤ X → 1 + X * f₂ ≤ (1 + X) * (1 + f₂) := by
-    intro X hX
-    nlinarith only [hX, hf₂_nn]
+  have hone_aux : ∀ (X : ℝ), 0 ≤ X → 1 + X * f₂ ≤ (1 + X) * (1 + f₂) := fun X hX => by
+    have h1 : 1 ≤ 1 + f₂ := le_add_of_nonneg_right hf₂_nn
+    have h2 : X * f₂ ≤ X * (1 + f₂) := mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) hX
+    rw [add_mul, one_mul]
+    exact add_le_add h1 h2
   have henvsum : ∀ (k : ℕ), k ≤ 2 * p + 3 →
       ∑ j ∈ Finset.range k, ‖iteratedCovGrad (I := I) g₀ 0 2 j T₀‖ ≤
         (∑ j ∈ Finset.range k, CJ j) * f₂ := by
@@ -2094,7 +2083,8 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
       Finset.sum_nonneg (fun j _ => hCJ_nn j)
     have h1 := le_trans (add_le_add (le_refl (1 : ℝ)) hs) (hone_aux _ hCJsum_nn)
     have h2 := mul_le_mul_of_nonneg_left h1 (Real.sqrt_nonneg (Kc b))
-    exact add_le_add (by simpa only [mul_assoc] using h2) (le_refl _)
+    rw [← mul_assoc] at h2
+    exact add_le_add h2 (le_refl _)
   have henvC : ∀ (b : ℕ), b + 2 ≤ 2 * p + 3 → b + 2 ≤ 2 * p + 2 →
       ‖iteratedCovGrad (I := I) g₀ 2 2 b C₀‖ ≤
         (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) + εa * CJ (b + 2)) *
@@ -2105,11 +2095,8 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
       refine mul_le_mul_of_nonneg_left ?_ (hCJ_nn (b + 2))
       exact le_trans (hfT_mono hb2) (le_add_of_nonneg_left zero_le_one)
     refine le_trans (henvTop b hb) ?_
-    calc _ ≤ (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j)) * (1 + f₂) +
-          εa * (CJ (b + 2) * (1 + f₂)) :=
-        add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hv hεa_nn)
-      _ = (Real.sqrt (Kc b) * (1 + ∑ j ∈ Finset.range (b + 2), CJ j) + εa * CJ (b + 2)) *
-          (1 + f₂) := by ring
+    refine le_trans (add_le_add (le_refl _) (mul_le_mul_of_nonneg_left hv hεa_nn)) ?_
+    rw [← mul_assoc εa, ← add_mul]
   have hXb : ‖Xp‖ ≤ Bm * εa * u₂ + Bm * (KE1 p * (1 + f₂)) := by
     have hX : ‖Xp‖ ≤ ‖Φp‖ * Bm :=
       operatorFieldApplication_l2_right (I := I) (M := M) g₀ 2 2
@@ -2204,32 +2191,20 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
             exact hfT_mono (by omega)
           have := mul_le_mul hb1 hm3 (hfT_nn _) hR₀
           exact this
-        calc
-          fT (1 + (n / 2 + 1)) * (1 + fT (0 + 2 * p + 2)) =
-              fT (1 + (n / 2 + 1)) +
-                fT (1 + (n / 2 + 1)) * fT (0 + 2 * p + 2) := by ring
-          _ ≤ f₂ + R₀ * f₂ := add_le_add hm1 hm2
-          _ = (1 + R₀) * f₂ := by ring
+        rw [mul_add, mul_one, add_mul, one_mul]
+        exact add_le_add hm1 hm2
       have hbound := slotExtend_operatorFieldApplication_l2_product_bound g₀ Φp T₀ n hn_def
         (CDS0 1) (fT (1 + (n / 2 + 1))) (CC 0 p) (fT (0 + 2 * p + 2))
         ((1 + R₀) * f₂) (hCDS0_nn 1) (hfT_nn _) (hCC_nn 0 p) hdsup hΦpl2 hprod
-      simpa only [mul_assoc] using hbound
-    calc
-      ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ 2 (2 + 1)
-            (covGrad (I := I) (M := M) g₀ 2 2 Φp) T₀‖ +
-          ‖DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 1)
-            (DifferentialGeometry.Geometry.Connection.OperatorField.Defs.Spectral.slotExtend (I := I) (M := M) g₀ 2 2 Φp)
-            (covGrad (I := I) (M := M) g₀ 0 2 T₀)‖
-          ≤ (Bm * εa * u₃ + Bm * (KE2 p * (1 + f₂))) +
-            Real.sqrt n * CDS0 1 * CC 0 p * (1 + R₀) * f₂ := add_le_add hp1 hp2
-      _ = Bm * εa * u₃ + (Bm * (KE2 p * (1 + f₂)) +
-            Real.sqrt n * CDS0 1 * CC 0 p * (1 + R₀) * f₂) := by ring
+      rw [← mul_assoc] at hbound
+      exact hbound
+    exact (add_le_add hp1 hp2).trans_eq (add_assoc _ _ _)
   have hgap₂ : u₂ ^ 2 ≤ fT (2 * p + 2) ^ 2 + Cq (2 * p + 1) * fT (2 * p + 1) ^ 2 := by
     have h := hCq (2 * p + 1) T₀
     rw [SmoothCcTensor.norm_toL2] at h
     have hc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 1) T₀‖ =
         fT (2 * p + 2) :=
-      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by rw [← Nat.cast_succ]) T₀
     rw [hc] at h
     exact h
   have hgap₃ : u₃ ^ 2 ≤ fT (2 * p + 3) ^ 2 + Cq (2 * p + 2) * fT (2 * p + 2) ^ 2 := by
@@ -2237,7 +2212,7 @@ lemma connLapIterate_operatorFieldApplication_covGrad_sobolevHs_bound_of_high_or
     rw [SmoothCcTensor.norm_toL2] at h
     have hc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 2 : ℕ) : ℝ) + 1) T₀‖ =
         fT (2 * p + 3) :=
-      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by rw [← Nat.cast_succ]) T₀
     rw [hc] at h
     exact h
   have hD_nn : (0 : ℝ) ≤ CCS 0 p * CJ 0 + CCS 1 p * CJ 0 +

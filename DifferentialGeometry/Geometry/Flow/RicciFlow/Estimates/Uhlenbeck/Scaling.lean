@@ -370,18 +370,9 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_evolution_parabolic_scaling
       (rawBundleConnLap (F := Fin P.rank → ℝ) (V := fun y => P.fiber y)
         (scaleMetric c hc (g (parabolicTime τ c s))) ((C.exteriorPower 2).selfAdjoint (hC.exteriorPower 2))
         (Q s) x + O) {r | parabolicTime τ c r ∈ J} s := by
+  intro P hι₁ hκ₁ D C hD hC R Q N O
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
-  have hκ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] E)) 1
-      (fun y => TotalSpace.mk' (F →L[ℝ] E) y (κ s y).toContinuousLinearMap) :=
-    ((hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).const_smul_section
-      (a := (Real.sqrt c)⁻¹)).congr (fun y => by
-        congr 1
-        ext v
-        exact hscale s y v)
-  have hκmetric : ∀ y v w, (scaleMetric c hc (g (parabolicTime τ c s))).inner y
-      (κ s y v) (κ s y w) = ⟪v, w⟫ := by
-    intro y v w
-    rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric]
-  exact metric_evolution_scale g τ c hc ι κ J s hι hκ hscale hmetric hκmetric x
+  exact metric_evolution_scale g τ c hc ι κ J s hι hκ₁ hscale hmetric
+    (fun y v w => by rw [hscale, hscale, scaleMetric_inner_inv_sqrt_smul, hmetric]) x
 
 end DifferentialGeometry.RicciFlow

@@ -244,26 +244,29 @@ private theorem closed_band_cylinder_advance
     exact disjoint_left.mp (T.pairwise_disjoint_range_boundarySphere c.property) hc hyb
   let z : Sphere 2 := ⟨EuclideanSpace.single 0 1,by simp⟩
   have hseed : (A '' (univ ×ˢ Ioo (0 : ℝ) 1) ∩ Wᶜ).Nonempty := by
-    refine ⟨A (z,1/2),⟨(z,1/2),⟨mem_univ _,by norm_num⟩,rfl⟩,?_⟩
+    have h01 : (0 : ℝ) < 1 / 2 := half_pos zero_lt_one
+    have h12 : (1 / 2 : ℝ) < 1 := one_half_lt_one
+    refine ⟨A (z,1/2),⟨(z,1/2),⟨mem_univ _,h01,h12⟩,rfl⟩,?_⟩
     intro hw
     have hm : A (z,1/2) ∈ range (T.boundarySphere b) := by
       rw [← hinter]
-      exact ⟨⟨(z,1/2),⟨mem_univ _,by norm_num⟩,rfl⟩,hw⟩
+      exact ⟨⟨(z,1/2),⟨mem_univ _,h01.le,h12.le⟩,rfl⟩,hw⟩
     obtain ⟨w,hw⟩ := hm
     have he : A (w,0) = A (z,1/2) := (hlower w).trans hw
-    have heq := A.injOn (hA ⟨mem_univ _,by norm_num⟩) (hA ⟨mem_univ _,by norm_num⟩) he
-    have ht := congrArg Prod.snd heq
-    norm_num at ht
+    have heq := A.injOn (hA ⟨mem_univ _,le_refl _,zero_le_one⟩) (hA ⟨mem_univ _,h01.le,h12.le⟩) he
+    exact (ne_of_lt h01) (congrArg Prod.snd heq)
   obtain ⟨_,hr,hf⟩ := A.toOpenPartialHomeomorph.closed_cylinder_advance
-    (by norm_num : (0 : ℝ)<1) hA hreg hSc hsplit havoid hseed
+    zero_lt_one hA hreg hSc hsplit havoid hseed
   change closure (interior (A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ W)) =
     A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ W at hr
   change frontier (A '' (univ ×ˢ Icc (0 : ℝ) 1) ∪ W) =
     S ∪ A '' (univ ×ˢ ({1} : Set ℝ)) at hf
   constructor
-  · simpa only [union_comm] using hr
+  · rw [union_comm]
+    exact hr
   · rw [hface 1] at hf
-    simpa only [union_comm] using hf
+    rw [union_comm W]
+    exact hf.trans (union_comm _ _)
 
 theorem exists_outward_cut_cylinder_of_partialDiffeomorph
     (chart : T.Index → PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)

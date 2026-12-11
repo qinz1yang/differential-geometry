@@ -291,35 +291,24 @@ theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_of_evoluti
         ((cov.exteriorPower 2).selfAdjoint
           (F := ⋀[ℝ]^2 F) (V := fun y => ⋀[ℝ]^2 (V y))
           (hc.exteriorPower 2)) (R t) x + Q) J t := by
-  dsimp only
+  intro P hι₁ cov hc T hT R Q
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let := Bundle.ExteriorPower.totalSpaceTopology F V 2
   let := Bundle.ExteriorPower.fiberBundle F V 2
   let := (Bundle.ExteriorPower.vectorPrebundle F V 2).toVectorBundle
   let := Bundle.ExteriorPower.contMDiffVectorBundle (IB := I) (n := ∞) F V 2
   let := Bundle.ExteriorPower.isContMDiffRiemannianBundle (IB := I) (n := ∞) F V 2
-  let P := selfAdjointSubbundle (I := I) (F := ⋀[ℝ]^2 F)
-    (V := fun y => ⋀[ℝ]^2 (V y)) (n := ∞)
   let := P.totalSpaceTopology
   let := P.fiberBundle
-  let hι₁ := hι.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
-  let cov := CovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun y => (ι t y).toLinearEquiv) hι₁.clm_bundle_map (leviCivitaConnection (S.metric t))
-  have hc : cov.IsMetricCompatible :=
-    CovariantDerivative.isMetricCompatible_pullback_leviCivita
-      (S.metric t) (ι t) hι₁ hmetric
   let : CompleteSpace F := FiniteDimensional.completeSpace ℝ F
   have hιinv : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] F)) ∞
-      (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι t y).symm.toContinuousLinearMap) := by
-    simpa only [ContinuousLinearMap.inverse_equiv] using
-      hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
+      (fun y => TotalSpace.mk' (E →L[ℝ] F) y (ι t y).symm.toContinuousLinearMap) :=
+    (hι.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)).congr fun y =>
+      congrArg (TotalSpace.mk' (E →L[ℝ] F) y) (ContinuousLinearMap.inverse_equiv (ι t y)).symm
   let : CovariantDerivative.ContMDiffCovariantDerivative cov ∞ :=
     CovariantDerivative.ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
       (fun y => (ι t y).toLinearEquiv) hι.clm_bundle_map hιinv.clm_bundle_map
       (leviCivitaConnection (S.metric t))
-  let T := fun s y => (S.rm04 s y).compContinuousLinearMap
-    (fun _ => (ι s y).toContinuousLinearMap)
-  let hT := fun s y => DifferentialGeometry.Geometry.Curvature.isAlgCurvForm_compContinuousLinearMap (S.metric s) y (ι s y)
   have h := traceNormalizedCurvatureEndomorphism_pullback_hasDerivWithinAt_of_evolution
     (F := F) (V := V) S t ι hι hmetric x hdim hRm hode
   exact hc.hasDerivWithinAt_traceNormalizedCurvatureSelfAdjoint (F := F) (V := V)

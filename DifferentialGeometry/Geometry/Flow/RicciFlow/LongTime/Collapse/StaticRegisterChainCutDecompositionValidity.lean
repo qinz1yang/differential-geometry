@@ -124,14 +124,16 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     fun x₀ => ?_⟩
   obtain ⟨C, hCx⟩ := hchain T hTU'.below R F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections hεr0.le hεrε₀
     hΛz x₀
-  refine ⟨⟨F, C⟩, hCx, ⟨Collapse.closedRowsNumerics_of_register hT0.below hT0.Nb_eq hT0.cw_eq
-    (by linarith only [hεr14])⟩, ⟨fun D => ?_⟩⟩
-  have hεr2 : εr < 1 / 2 := by linarith only [hεr14]
+  obtain ⟨S, hS⟩ : ∃ S : Collapse.ClosedChainOrientedRowsSource K R (M' m) δc εr Λz,
+      S = ⟨F, C⟩ := ⟨⟨F, C⟩, rfl⟩
+  have hεr2 : εr < 1 / 2 := hεr14.trans (by norm_num)
+  refine ⟨S, by rw [hS]; exact hCx, ⟨Collapse.closedRowsNumerics_of_register hT0.below hT0.Nb_eq hT0.cw_eq
+    hεr2⟩, ⟨fun D => ?_⟩⟩
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
-  have hwin : ∀ p, Comparison.Volume.firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ F.ρ p ∧
-      F.ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (M' m).gX p
+  have hwin : ∀ p, Comparison.Volume.firstVolumeScale (M' m).gX p R.later.scale.w / 2 ≤ S.F.ρ p ∧
+      S.F.ρ p ≤ 2 * Comparison.Volume.firstVolumeScale (M' m).gX p
         (R.later.scale.w / (2 * (1 + 2 * R.later.scale.Λ⁻¹) ^ 3)) := fun p =>
-    ⟨(F.ρ_bounds p).1.le, (F.ρ_bounds p).2.le⟩
+    ⟨(S.F.ρ_bounds p).1.le, (S.F.ρ_bounds p).2.le⟩
   have hβ3 : R.β 3 ≤ Collapse.threeSplittingExclusionThreshold.{0, 0} := by
     rw [R.β_three]
     exact R.later.β₃_lt.le.trans hlc18
@@ -162,25 +164,25 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       nlinarith only [h2, h3]
     exact h1.le.trans h4
   obtain ⟨hSeq, -, hSreg, hScollar, -⟩ :=
-    Collapse.StageChainWithAdjustmentBound.cutChoice_slim_spec (P := F.family) C hεr2 D.toStageChainCutChoice
-  have hSfar : ∀ q ∈ D.M₂, ∀ k (hk : k ∈ F.family.slim.centres),
-      dist q k < 9 * R.later.excl.Δ * F.ρ k →
-        10 * R.later.excl.Δ ≤ |(F.family.slim.centre k hk).coord q| := fun q hq k hk hd =>
-    C.toStageChainWithPlanes.slim_far_of_relint (subset_union_left.trans D.K₃_req)
-      (M₁ := C.toStageChainWithPlanes.outsideZeroUnionInterior) (Msl := D.slimSet)
+    Collapse.StageChainWithAdjustmentBound.cutChoice_slim_spec (P := S.F.family) S.chain hεr2 D.toStageChainCutChoice
+  have hSfar : ∀ q ∈ D.M₂, ∀ k (hk : k ∈ S.F.family.slim.centres),
+      dist q k < 9 * R.later.excl.Δ * S.F.ρ k →
+        10 * R.later.excl.Δ ≤ |(S.F.family.slim.centre k hk).coord q| := fun q hq k hk hd =>
+    S.chain.toStageChainWithPlanes.slim_far_of_relint (subset_union_left.trans D.K₃_req)
+      (M₁ := S.chain.toStageChainWithPlanes.outsideZeroUnionInterior) (Msl := D.slimSet)
       (fun p hp hpK => by rw [hSeq]; exact ⟨hp, hpK⟩) (by rwa [D.M₂_eq] at hq) hk hd
-  have K2 := hn2 F.ρ F.ρ_pos hwin R.later.scale.Λ R.β R.later.err.co.qs K R.later.err.co.qe
+  have K2 := hn2 S.F.ρ S.F.ρ_pos hwin R.later.scale.Λ R.β R.later.err.co.qs K R.later.err.co.qe
     R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b' R.later.err.wk.s'
     R.later.err.co.ε R.later.circle.γc R.later.circle.βc R.later.Lmax R.later.err.bd.τ
     R.later.circle.γ δc εr R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve
     R.later.err.co.ζ Λz (M' m).orientation hβ3 hβ2 hb6
     (hb.trans_le (min_le_left _ _)).le hs6 (hβ1.trans_le (min_le_left _ _)).le
     ((le_max_left _ _).trans hLmax) R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le hσc hμΔ hεr2 he
-    F.family K (fun j => (Collapse.earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
-    R.stage.e R.stage.c (Collapse.stageCwAt R.stage) C.toStageChainWithPlanes C.zeroUnion D.slimSet
-    (interior C.zeroUnion)ᶜ D.M₂ rfl rfl D.M₂_eq hSfar
+    S.F.family K (fun j => (Collapse.earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
+    R.stage.e R.stage.c (Collapse.stageCwAt R.stage) S.chain.toStageChainWithPlanes S.chain.zeroUnion D.slimSet
+    (interior S.chain.zeroUnion)ᶜ D.M₂ rfl rfl D.M₂_eq hSfar
   obtain ⟨hEq, -, -⟩ := K2
-  obtain ⟨hAc, hM3c, hM2eq, -, hcov, h1, h2, h3, h4, h5, h6⟩ := hn4 F.ρ F.ρ_pos hwin
+  obtain ⟨hAc, hM3c, hM2eq, -, hcov, h1, h2, h3, h4, h5, h6⟩ := hn4 S.F.ρ S.F.ρ_pos hwin
     R.later.scale.Λ R.β R.later.err.co.qs K R.later.err.co.qe
     R.later.err.bd.μ R.later.split.b R.later.err.s R.later.err.wk.b' R.later.err.wk.s'
     R.later.err.co.ε R.later.circle.γc R.later.circle.βc R.later.Lmax R.later.err.bd.τ
@@ -188,9 +190,9 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     R.later.err.co.ζ Λz (M' m).orientation hβ3 hβ2 hb6
     (hb.trans_le (min_le_right _ _)).le hs6 (hβ1.trans_le (min_le_right _ _)).le
     ((le_max_right _ _).trans hLmax) R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le hσc hμΔ hεr2 he
-    F.family K (fun j => (Collapse.earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
-    R.stage.e R.stage.c (Collapse.stageCwAt R.stage) C.toStageChainWithPlanes C.zeroUnion D.slimSet
-    (interior C.zeroUnion)ᶜ D.M₂ D.edgeSet D.M₃ rfl rfl D.M₂_eq hEq D.M₃_eq
+    S.F.family K (fun j => (Collapse.earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
+    R.stage.e R.stage.c (Collapse.stageCwAt R.stage) S.chain.toStageChainWithPlanes S.chain.zeroUnion D.slimSet
+    (interior S.chain.zeroUnion)ᶜ D.M₂ D.edgeSet D.M₃ rfl rfl D.M₂_eq hEq D.M₃_eq
     (by rw [hSeq]; exact inter_subset_left) hSreg hScollar hSfar
   exact ⟨hAc, hM3c, hM2eq, hcov, h1, h2, h3, h4, h5, h6⟩
 

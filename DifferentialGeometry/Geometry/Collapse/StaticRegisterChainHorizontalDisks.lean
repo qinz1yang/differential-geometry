@@ -98,14 +98,13 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExi
       (S.closedStagesAt hT hεr A zero).cut F).Base,
       c ∈ frontier (edgeBundleOfCut (S.closedStagesAt hT hεr A zero).A
         (S.closedStagesAt hT hεr A zero).cut F).cbase ↔
-      j c ∈ frontier (S.chain.edgeC2 (S.goodCut hT hεr).K₃) := fun c => by
-    rw [← hcb]
-    have hEq := DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding
-      hjo hcl hjcl
-    exact (hjo.injective.mem_set_image (s := frontier (edgeBundleOfCut
+      j c ∈ frontier (S.chain.edgeC2 (S.goodCut hT hεr).K₃) := fun c =>
+    (hjo.injective.mem_set_image (s := frontier (edgeBundleOfCut
       (S.closedStagesAt hT hεr A zero).A
       (S.closedStagesAt hT hεr A zero).cut F).cbase)).symm.trans
-      (Iff.symm (Eq.to_iff (congrArg (fun t => j c ∈ t) hEq)))
+      (Eq.to_iff (congrArg (fun t => j c ∈ t)
+        ((DifferentialGeometry.Topology.frontier_image_eq_image_frontier_of_isOpenEmbedding
+          hjo hcl hjcl).symm.trans (congrArg frontier hcb))))
   have hcpt : IsCompact (S.chain.edgeCarrier (S.goodCut hT hεr).K₃ ∩
       Subtype.val '' {x : S.chain.edgeSource | S.chain.edgeHeight x ≤
         4 * R.later.excl.Δ}) := by
@@ -157,16 +156,17 @@ theorem horizontal_disks_eq_image (A : SmoothStageBases S) (zero : ZeroDomainExi
       apply Subtype.ext
       apply Subtype.ext
       exact hq
-    exact (Set.ext_iff.1 hH y).2 ⟨⟨y, hysrc⟩, ⟨hyT, by rw [hxj]; exact (hfr c).1 hcF⟩, rfl⟩
+    exact (Set.ext_iff.1 hH y).2 ⟨⟨y, hysrc⟩,
+      ⟨hyT, Eq.mp (congrArg (· ∈ frontier (S.chain.edgeC2 (S.goodCut hT hεr).K₃)) hxj.symm)
+        ((hfr c).1 hcF)⟩, rfl⟩
   · rintro ⟨hyF, x, hxT, rfl⟩
     obtain ⟨x', ⟨hx'T, hx'F⟩, hx'y⟩ := (Set.ext_iff.1 hH x.1).1 ⟨hyF, ⟨x, hxT, rfl⟩⟩
     have hx'x : x' = x := Subtype.ext hx'y
     rw [hx'x] at hx'F
     have hx'F' : S.chain.edgeProj x ∈ frontier (j '' (edgeBundleOfCut
         (S.closedStagesAt hT hεr A zero).A
-        (S.closedStagesAt hT hεr A zero).cut F).cbase) := by
-      rw [hcb]
-      exact hx'F
+        (S.closedStagesAt hT hεr A zero).cut F).cbase) :=
+      Eq.mp (congrArg (fun t => S.chain.edgeProj x ∈ frontier t) hcb.symm) hx'F
     obtain ⟨c, -, hcj⟩ := hjcl.frontier_subset hx'F'
     have hcF := (hfr c).2 (Eq.subst (motive := fun v : S.chain.toStageChainWithPlanes.edgeBaseOpens =>
       v ∈ frontier (S.chain.edgeC2 (S.goodCut hT hεr).K₃)) hcj.symm hx'F)

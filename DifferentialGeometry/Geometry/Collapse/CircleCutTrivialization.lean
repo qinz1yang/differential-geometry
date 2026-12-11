@@ -203,27 +203,26 @@ def circleCutFactsOfSaturation (Htail : ClosedCutDecompositionFacts (S.goodCut h
       (S.closedStagesAt hT hεr A zero).cut := by
   letI : ChartedSpace (EuclideanSpace ℝ (Fin 2)) ↥(S.chain.toChain.finalBase 0) :=
     A.circleChartedSpace
-  have htriv := S.chain.circleProj_trivial A (R.numerics hT).1
-    (R.numerics hT).2
-  let P := S.closedStagesAt hT hεr A zero
-  let β := Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base)
-  let Q : ↥(S.closedStagesAt hT hεr A zero).cut.circleBaseOpen →
-      Opens ↥S.chain.circleBaseOpens :=
-    fun c => Classical.choose (htriv (β c))
-  let πx := S.chain.circleProjC
-  let α := S.circleTotal hT hεr A zero
-  let hcomm := S.circleTotal_comm hT hεr A zero
-  exact S.circleCutFactsAt hT hεr A zero Htail
-    (fun c => Opens.comap ⟨β, β.continuous⟩ (Q c))
-    (fun c => (Classical.choose_spec (htriv (β c))).1)
-    (fun c => trivPullback (P.A.circle.restrictProj P.cut.circleBaseOpen)
-      πx α β hcomm (Q c)
-      (Classical.choose (Classical.choose_spec (htriv (β c))).2))
-    (fun c x => trivPullback_proj_val (P.A.circle.restrictProj P.cut.circleBaseOpen)
-      πx α β hcomm (Q c)
-      (Classical.choose (Classical.choose_spec (htriv (β c))).2)
-      (Classical.choose_spec (Classical.choose_spec (htriv (β c))).2) x)
+  have hnum := R.numerics hT
+  have htriv := S.chain.circleProj_trivial A hnum.1 hnum.2
+  have hcomm := S.circleTotal_comm hT hεr A zero
+  have hQ := fun c => Classical.choose_spec
+    (htriv (Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base) c))
+  refine S.circleCutFactsAt hT hεr A zero Htail
+    (fun c => Opens.comap
+      ⟨Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base),
+        (Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base)).continuous⟩
+      (Classical.choose (htriv (Diffeomorph.opensTop (I := 𝓡 2)
+        (N := (S.closedStagesAt hT hεr A zero).A.circle.Base) c))))
+    (fun c => (hQ c).1)
+    (fun c => trivPullback _ S.chain.circleProjC (S.circleTotal hT hεr A zero)
+      (Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base))
+      hcomm _ (Classical.choose (hQ c).2))
+    (fun c x => ?_)
     hsat
+  exact trivPullback_proj_val _ S.chain.circleProjC (S.circleTotal hT hεr A zero)
+    (Diffeomorph.opensTop (I := 𝓡 2) (N := (S.closedStagesAt hT hεr A zero).A.circle.Base))
+    hcomm _ _ (Classical.choose_spec (hQ c).2) x
 
 end At
 
