@@ -5,7 +5,6 @@ Authors: Hongzhou Lin
 module
 
 public import Mathlib.Algebra.Order.Ring.Star
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.Topology
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Interpolation
 public import Mathlib.Analysis.Complex.Trigonometric

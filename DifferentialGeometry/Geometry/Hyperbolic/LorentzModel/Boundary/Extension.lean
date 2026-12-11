@@ -5,6 +5,7 @@ Authors: Hongzhou Lin
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.AsymptoticRays
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Boundary.GromovProduct
 
 @[expose] public section
 
