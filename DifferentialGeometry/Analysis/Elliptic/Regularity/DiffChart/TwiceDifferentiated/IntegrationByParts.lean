@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.BaseLocalIntegrability
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
 
 @[expose] public section
 

@@ -6,7 +6,6 @@ module
 
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.MorseStability
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.ProjectionContraction
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Transitivity
 
 @[expose] public section

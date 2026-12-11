@@ -5,7 +5,6 @@ Authors: Hongzhou Lin
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.Axis
-public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialDeformation
 
 @[expose] public section
 

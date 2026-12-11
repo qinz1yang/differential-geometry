@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointAnchorSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceLastSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomyHamiltonIveyTwoSlabLocal
 
 public section
 

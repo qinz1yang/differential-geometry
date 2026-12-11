@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Raising
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Frame.Orthonormal
 public import DifferentialGeometry.Geometry.Curvature.Contractions.CurvatureAction
 public import DifferentialGeometry.Analysis.Normed.FiniteSum

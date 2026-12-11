@@ -5,6 +5,7 @@ Authors: Hongzhou Lin
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.StratumExtrema
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Geodesic.ProjectionContraction
 
 public section
 

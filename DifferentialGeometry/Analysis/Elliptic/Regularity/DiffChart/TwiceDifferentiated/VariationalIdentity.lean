@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differ
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.IntegrationByParts
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.TestFunctionCalculus
 
 @[expose] public section
 

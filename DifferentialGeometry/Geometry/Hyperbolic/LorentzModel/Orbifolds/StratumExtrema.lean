@@ -5,6 +5,7 @@ Authors: Hongzhou Lin
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.FixedLocusDistance
+public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Orbifolds.AxialDeformation
 
 public section
 

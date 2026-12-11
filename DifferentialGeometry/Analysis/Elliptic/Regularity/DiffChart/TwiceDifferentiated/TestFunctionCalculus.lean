@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.EffectiveSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.ThirdMixedPartial
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.WeakPartialOnVolume

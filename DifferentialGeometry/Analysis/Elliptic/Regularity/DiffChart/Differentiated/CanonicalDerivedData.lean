@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartPushed.MemWkpThree
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.DerivedData
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
 
 @[expose] public section
 
